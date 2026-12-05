@@ -1,0 +1,393 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta http-equiv="Cache-Control" content="no-cache"><meta name="apple-mobile-web-app-title" content="MMR"><meta name="robots" content="noindex,nofollow">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.json">
+<title>Monday Morning Rankings (MMR)</title><style>
+#opponents table{font-size:11px;min-width:0!important;width:100%}#opponents td,#opponents th{white-space:normal;padding:5px 2px!important}#opponents th{cursor:pointer;user-select:none;font-size:9.5px!important;letter-spacing:0!important}#opponents td:nth-child(2),#opponents td:nth-child(3),#opponents td:nth-child(4){white-space:nowrap}
+:root{--navy:#0b2545;--ice:#eef4fb;--accent:#13a4ec;--hl:#fff3c4}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,system-ui,Helvetica,sans-serif;background:var(--ice);color:#111;
+     padding:env(safe-area-inset-top) 0 calc(70px + env(safe-area-inset-bottom))}
+header{background:var(--navy);color:#fff;padding:14px 16px 10px;position:sticky;top:0;z-index:5}
+header h1{font-size:17px;margin:0}
+header .sub{font-size:12px;opacity:.75;margin-top:2px}
+main{padding:12px}
+#significant details.bg{background:#fff;border-radius:12px;margin:10px 0;padding:0 12px;box-shadow:0 1px 2px rgba(11,37,69,.08)}
+#significant details.bg>summary{list-style:none;cursor:pointer;padding:12px 0;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--navy)}
+#significant details.bg>summary::-webkit-details-marker{display:none}
+#significant details.bg>summary::after{content:"▸";margin-left:auto;transition:transform .2s;color:#778}
+#significant details.bg[open]>summary::after{transform:rotate(90deg)}
+#significant .bgk{font-size:11px;color:#778;white-space:nowrap}
+#significant details.bg>ul{margin:0 0 12px;padding-left:18px}
+section{display:none}
+section.on{display:block}
+h1{font-size:20px} h2{font-size:17px;margin:20px 0 8px;color:var(--navy)} h3{font-size:16px;color:var(--navy)}
+p,li{font-size:14px;line-height:1.4}
+ul{padding-left:18px}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;background:#fff;border-radius:10px;box-shadow:0 1px 3px #0002;margin:8px 0}
+table{border-collapse:collapse;font-size:12.5px;min-width:100%}
+th,td{border-bottom:1px solid #e3e8ef;padding:6px 8px;text-align:left;white-space:nowrap}
+th{background:#f5f8fc;position:sticky;top:0}
+tr.me td{background:var(--hl);font-weight:600}
+mark{background:#ffe066;padding:2px 4px;border-radius:4px}
+.hero{background:linear-gradient(135deg,var(--navy),#1d4e89);color:#fff;border-radius:16px;padding:18px;margin-bottom:12px}
+.hero .team{font-size:15px;opacity:.85}
+#rankings .pdot{color:#FFE600;text-shadow:0 0 1px #6b5a00,0 0 1px #6b5a00;font-size:10px;margin-right:5px;vertical-align:middle}#rankings td.ptap{cursor:pointer}#rankings td.ptap.on{color:#0b5fa5}#rankings tr.prow>td{background:#f5f8fc;padding:6px 8px;white-space:normal}#rankings .pbox{font-size:12px}#rankings table.ptab{width:auto;margin-top:4px;font-size:12px;border-collapse:collapse}#rankings table.ptab td,#rankings table.ptab th{padding:2px 8px 2px 0;border:0;background:none;text-align:left}#rankings table.ptab td.rW{color:#1f9d55;font-weight:700}#rankings table.ptab td.rL{color:#e04646;font-weight:700}#rankings table.ptab td.rT{color:#667;font-weight:700}#rankings table.ptab th{font-weight:600;color:#667}#rankings .rW{color:#1f9d55;font-weight:700}#rankings .rL{color:#e04646;font-weight:700}#rankings .rT{color:#667;font-weight:700}
+#rankings td .aup,#rankings td .adn{font-size:13px;vertical-align:super;margin-left:3px}
+.hero .ranks{display:flex;gap:12px;margin:12px 0}
+.hero .box{flex:1;background:#ffffff1f;border-radius:12px;padding:10px;text-align:center}
+.hero .big{font-size:34px;font-weight:700}
+.hero .lbl{font-size:11px;opacity:.8;text-transform:uppercase;letter-spacing:.5px}
+.hero .stats{display:flex;justify-content:space-between;font-size:13px;opacity:.9}
+.hero .grid{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+.hero .grid>div{flex:1}.hero .grid>div:nth-child(2){text-align:center}.hero .grid>div:last-child{text-align:right}
+.hero .v{font-weight:600}.hero .v2{opacity:.85;margin-top:3px}
+.up{color:#2ee66b;font-weight:700}.down{color:#ff4d4d;font-weight:700}
+.aup{color:#16a34a;font-weight:800}.adn{color:#dc2626;font-weight:800}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #d9e1ea;display:flex;
+    padding-bottom:env(safe-area-inset-bottom);z-index:10}
+nav a{flex:1;min-width:0;text-align:center;text-decoration:none;color:#667;font-size:9px;padding:7px 0 6px;white-space:nowrap;overflow:hidden}
+nav a span{display:block;font-size:20px;margin-bottom:1px}
+nav a.on{color:var(--accent);font-weight:600}
+</style><!--nu:css--><style>
+:root{--g-ink:#0b2545;--g-mut:#56637a;--g-gold:#c9a227;--g-glass:rgba(255,255,255,.66);--g-solid:#f7f9fc;
+ --g-edge:rgba(255,255,255,.85);--g-shade:0 1px 2px rgba(11,37,69,.06),0 10px 28px rgba(11,37,69,.12);
+ --g-bg:radial-gradient(120% 50% at 0% 0%,#dfe9f7,transparent 60%),radial-gradient(90% 40% at 100% 15%,#f3ecd9,transparent 60%),linear-gradient(180deg,#e6f1fb,#f7f9fc 70%)}
+@media (prefers-color-scheme:dark){:root{--g-glass:rgba(18,30,52,.66);--g-edge:rgba(255,255,255,.14);
+ --g-shade:0 1px 2px rgba(0,0,0,.3),0 12px 30px rgba(0,0,0,.4);
+ --g-bg:radial-gradient(120% 50% at 0% 0%,#16264a,transparent 60%),radial-gradient(90% 40% at 100% 15%,#3a2f12,transparent 60%),linear-gradient(180deg,#0e1a30,#0a1222 70%)}}
+html{background:#e6f1fb}
+body::before{content:'';position:fixed;inset:0;z-index:-1;background:var(--g-bg);pointer-events:none}
+@media (prefers-color-scheme:dark){html{background:#0a1222}}
+body{min-height:100vh;background:transparent;color:#111;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+header{background:rgba(11,37,69,.82);box-shadow:0 1px 0 rgba(255,255,255,.08),0 6px 20px rgba(11,37,69,.18);padding:12px 18px 10px}
+header h1{font-size:18px;font-weight:800;letter-spacing:-.2px}
+header .sub{opacity:1;color:#d5deeb}
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+ header{-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%)}
+ nav,#subnav .seg{background:var(--g-glass)!important;-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%)}}
+main{padding:12px 14px}
+/* floating glass tab bar */
+nav{position:fixed!important;top:auto!important;left:12px!important;right:12px!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0);will-change:transform;border:0!important;border-radius:28px;
+ padding:6px!important;gap:4px;background:rgba(247,249,252,.95)!important;box-shadow:inset 0 1px 0 var(--g-edge),var(--g-shade)}
+@media (prefers-color-scheme:dark){nav{background:rgba(18,30,52,.95)!important}}
+nav a{position:relative;min-height:52px;border-radius:22px;font-size:11px!important;font-weight:700;color:#41506a!important;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 0!important;
+ transition:transform .18s cubic-bezier(.3,1.6,.5,1),background .2s}
+nav a span{font-size:21px!important;margin-bottom:2px}
+nav a:active{transform:scale(.94)}
+nav a.on{color:#fff!important;background:linear-gradient(180deg,#173a66,#0b2545);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -2px 0 var(--g-gold),0 4px 12px rgba(11,37,69,.3)}
+@media (prefers-color-scheme:dark){nav a{color:#c7d2e3!important}}
+/* frosted sub-tab bar for the group's parts */
+#subnav{position:sticky;top:calc(env(safe-area-inset-top) + 58px);z-index:4;padding:10px 14px 0}
+#subnav:empty{display:none}
+#subnav .seg{position:relative;display:flex;padding:4px;border-radius:22px;background:rgba(247,249,252,.95);overflow-x:auto;scrollbar-width:none;
+ box-shadow:inset 0 1px 0 var(--g-edge),var(--g-shade)}
+#subnav .seg::-webkit-scrollbar{display:none}
+#subnav button{position:relative;z-index:1;flex:1 0 auto;min-height:44px;padding:0 14px;border:0;background:none;color:#41506a;font-size:14px;font-weight:700;
+ border-radius:18px;transition:color .2s,transform .18s cubic-bezier(.3,1.6,.5,1)}
+#subnav button:active{transform:scale(.97)}
+#subnav button.on{color:#fff}
+#subnav .pill{position:absolute;z-index:0;top:4px;bottom:4px;left:0;width:0;border-radius:18px;background:linear-gradient(180deg,#173a66,#0b2545);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -2px 0 var(--g-gold),0 4px 12px rgba(11,37,69,.3);transition:left .26s cubic-bezier(.3,1.3,.5,1),width .26s cubic-bezier(.3,1.3,.5,1)}
+@media (prefers-color-scheme:dark){#subnav .seg{background:rgba(18,30,52,.95)}#subnav button{color:#c7d2e3}}
+/* panels: glass, round, no grid lines */
+main .tw,main details.bg,main .card,main .gtiles>div{border-radius:20px!important;box-shadow:inset 0 1px 0 var(--g-edge),var(--g-shade)!important}
+main .tw{background:rgba(255,255,255,.82)!important;border:0}
+main th{background:transparent!important;color:#56637a;font-size:11px;text-transform:uppercase;letter-spacing:.4px}
+main td,main th{border-bottom:1px solid rgba(11,37,69,.06)!important}
+main tr:last-child td{border-bottom:0!important}
+main .hero{border-radius:22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 12px 30px rgba(11,37,69,.3)}
+main h2{font-size:19px;font-weight:800;letter-spacing:-.2px}
+main .tw,main details.bg,main .card,main .hero,nav a,#subnav button{-webkit-tap-highlight-color:transparent}
+main details.bg:active,main .card:active{transform:scale(.99)}
+/* dark mode: dark chrome, light frosted sheet under every existing tab (keeps their tested colours and contrast) */
+@media (prefers-color-scheme:dark){
+ main>section.on:not(#mhrb){background:rgba(247,249,252,.96);border-radius:26px;padding:12px 12px 18px;color:#111;box-shadow:0 14px 40px rgba(0,0,0,.45)}}
+#teammhr{display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:14px 16px;border-radius:22px;color:#fff;text-decoration:none;
+ background:linear-gradient(150deg,rgba(23,58,102,.95),rgba(11,37,69,.97));box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 10px 26px rgba(11,37,69,.3)}
+#teammhr .b{font-size:24px;font-weight:800;line-height:1}#teammhr .l{font-size:11px;color:#d5deeb;text-transform:uppercase;letter-spacing:.5px}
+#teammhr .to{font-size:12px;color:#f1d98a}#teammhr .go{margin-left:auto;font-size:13px;font-weight:700;color:#f1d98a}
+.atpick{display:flex;gap:8px;margin:6px 0 12px}.atpick select{flex:1;min-height:44px;font:inherit;font-size:16px;padding:0 12px;border-radius:14px;
+ border:0;background:rgba(255,255,255,.85);color:#0b2545;box-shadow:inset 0 1px 2px rgba(11,37,69,.12)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style><!--/nu:css--></head><body>
+<header><button id="slout" type="button" style="display:none;position:static;flex:0 0 auto;margin-left:10px;background:#c9a227;color:#0b2545;border:0;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:800;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.25);cursor:pointer">Sign out</button><h1>Monday Morning Rankings (MMR)</h1><div class="sub">Updated Sat Dec 5, 2026 7:05 AM · MHR rankings of 12/02</div></header><!--nu:sub--><div id="subnav"></div><!--/nu:sub-->
+<main><style>#mhrload{background:#fff;color:#0b2545;border-radius:12px;box-shadow:0 1px 3px #0002;padding:16px;margin:12px 0;text-align:center;overflow:hidden}#mhrload svg{display:block;width:100%;max-width:340px;height:auto;margin:4px auto 8px}#mhrload .pct{font-size:30px;font-weight:800;letter-spacing:.3px;font-variant-numeric:tabular-nums}#mhrload .msg{font-size:14px;color:#556;margin-top:2px}#mhrload .err{color:#c0392b;font-size:14px;margin-top:8px}#mhrload button{margin-top:12px;width:100%;padding:11px;border:0;border-radius:10px;background:#0b2545;color:#fff;font-size:16px;font-weight:600}#mhrload svg{max-width:150px}#mhrload.ind #mhrfill{stroke-dashoffset:245;transform-origin:60px 60px;animation:mhrspin 1.1s linear infinite}@keyframes mhrspin{to{transform:rotate(360deg)}}@media (prefers-color-scheme:dark){#mhrload{background:#12203a;color:#eef3fb;box-shadow:0 1px 3px #0008}#mhrload .msg{color:#b8c6dc}#mhrload .err{color:#ff8a7a}#mhrload button{background:#c9a227;color:#0b2545}#mhrload .trk{stroke:#24385c}}</style><div id="mhrload" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Loading the app"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="trk" cx="60" cy="60" r="52" fill="none" stroke="#dfe6f0" stroke-width="9"/><circle id="mhrfill" cx="60" cy="60" r="52" fill="none" stroke="#c9a227" stroke-width="9" stroke-linecap="round" stroke-dasharray="326.73" stroke-dashoffset="326.73" transform="rotate(-90 60 60)"/><path d="M30 56V68A30 10 0 0 0 90 68V56Z" fill="#0d0f13"/><ellipse cx="60" cy="56" rx="30" ry="10" fill="#2a2f38"/><ellipse cx="60" cy="56" rx="21" ry="6.5" fill="none" stroke="#4a5260" stroke-width="1.5"/><path d="M31 61Q60 73 89 61" fill="none" stroke="#3a404b" stroke-width="1.2"/></svg><div class="pct" id="mhrpct">Loading 0%</div><div class="msg" id="mhrmsg">Getting the latest rankings…</div><div class="err" id="mhrerr" style="display:none">Couldn't load. Check your connection and tap to retry.</div><button type="button" id="mhrretry" style="display:none">Retry</button></div><div id="sitelock" style="background:#fff;border-radius:12px;box-shadow:0 1px 3px #0002;padding:16px;margin:12px 0">
+<h2 style="margin-top:0">🔒 Sign in</h2><p>This app is private. Sign in with the username and password you were given.</p>
+<form id="slform" autocomplete="on">
+<label style="font-size:13px;color:#556" for="sluser">Username</label>
+<input id="sluser" name="username" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="30"
+ style="width:100%;font-size:16px;padding:10px;border:1px solid #ccd;border-radius:8px;box-sizing:border-box;margin:4px 0 10px">
+<label style="font-size:13px;color:#556" for="slpw">Password</label>
+<div style="position:relative;margin-top:4px"><input id="slpw" name="password" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off"
+ style="width:100%;font-size:16px;padding:10px 46px 10px 10px;border:1px solid #ccd;border-radius:8px;box-sizing:border-box"><button type="button" aria-label="Show password" onclick="var i=this.previousElementSibling;i.type=i.type==='password'?'text':'password';this.textContent=i.type==='password'?'👁️':'🙈';this.setAttribute('aria-label',i.type==='password'?'Show password':'Hide password')" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;font-size:20px;padding:4px 6px;cursor:pointer;line-height:1">👁️</button></div>
+<label style="display:block;font-size:13px;margin:10px 0"><input type="checkbox" id="slremember" checked> Keep me signed in on this device</label>
+<button style="width:100%;padding:11px;border:0;border-radius:10px;background:#0b2545;color:#fff;font-size:16px;font-weight:600">Sign in</button>
+<p id="slerr" style="color:#c0392b;font-size:13px;min-height:1em"></p></form></div><script type="application/json" id="sitedata-src">{"src": "sitedata.json?v=1796472418-ecd4137504", "bytes": 13698057}</script><section id="home"></section><section id="next5"></section><section id="rankings"></section><section id="opponents"></section><section id="scores"></section><section id="significant"></section><section id="standings"></section><section id="team"></section><section id="visitors"></section><!--nu:mhrb--><section id="mhrb"></section><!--/nu:mhrb--><!--nu:up--><section id="upcoming"></section><!--/nu:up--></main><nav style="display:none"><a href="#home" data-t="home"><span>🏒</span>Home</a><a href="#next5" data-t="next5"><span>📅</span>Next 5</a><a href="#rankings" data-t="rankings"><span>📊</span>Rankings</a><a href="#opponents" data-t="opponents"><span>🎯</span>Opponents</a><a href="#scores" data-t="scores"><span>🆕</span>Scores</a><a href="#significant" data-t="significant"><span>⭐</span>Big Games</a><a href="#standings" data-t="standings"><span>🏆</span>League</a><a href="#team" data-t="team"><span>📈</span>Team</a><!--nu:nav--><a href="#mhrb" data-t="mhrb"><span>🔎</span>MHR</a><!--/nu:nav--><a href="#visitors" data-t="visitors" id="navVisitors" style="display:none"><span>👁️</span>Visitors</a></nav><script>const APP_VERSION="1796472418";
+function show(t){let k=t.split('/')[0];
+ if(window.MHR_TABS&&!MHR_TABS.includes(k)){k=MHR_TABS.includes('home')?'home':MHR_TABS[0];t=k;}
+ document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===k));
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.t===k));
+ history.replaceState(null,'','#'+t); window.scrollTo(0,0); window.dispatchEvent(new Event('subview'));}
+window.showTab=show;
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+document.querySelectorAll('nav a').forEach(a=>a.onclick=e=>{e.preventDefault();show(a.dataset.t);});
+show((location.hash||'#home').slice(1));
+// Auto-refresh: when opened or brought back to the screen, reload if a newer version has been published
+function checkNew(){fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(v=>{
+ v=v.trim(); if(v && v!==APP_VERSION){location.replace(location.pathname+'?v='+v+location.hash);}}).catch(()=>{});}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkNew();});
+checkNew();
+
+(function(){const b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+ const dec=async(raw,p)=>new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b(p.iv)},
+   await crypto.subtle.importKey('raw',b(raw),'AES-GCM',false,['decrypt']),b(p.ct)));
+ async function show(ks,d){let html='';
+  if(ks.all){html=await dec(ks.all,d.parts.all);}
+  else{ // chosen players: the normal Team page plus the pages of the players this password opens
+   if(!ks.base)throw new Error('nothing to show');
+   html=await dec(ks.base,d.parts.base);
+   for(const k of Object.keys(ks).filter(k=>/^p\d+$/.test(k)&&d.parts[k]))html+=await dec(ks[k],d.parts[k]);}
+  const sec=document.getElementById('team');sec.innerHTML=html;
+  if(!ks.all){const mine=new Set(Object.keys(ks).filter(k=>/^p\d+$/.test(k)).map(k=>k.slice(1)));
+   sec.querySelectorAll('template.prow').forEach(t=>{const r=sec.querySelector('table.sortable tr[data-p="'+t.dataset.p+'"]');
+    if(r)r.replaceWith(t.content.firstElementChild.cloneNode(true));t.remove();});
+   const tb=sec.querySelector('table.sortable');
+   if(tb&&mine.size>1){ // several players: the usual order -- goalies, then their players by points, then locked players by number
+    const rows=[...tb.querySelectorAll('tr[data-p]')], pts=r=>{const c=r.cells[5];const n=c?parseFloat(c.innerText):NaN;return isNaN(n)?-1:n;};
+    const key=r=>[r.classList.contains('gk')?0:1, mine.has(r.dataset.p)?0:1, mine.has(r.dataset.p)&&!r.classList.contains('gk')?-pts(r):0, +r.dataset.p];
+    rows.sort((a,b)=>{const x=key(a),y=key(b);for(let i=0;i<x.length;i++){if(x[i]!==y[i])return x[i]-y[i];}return 0;});
+    rows.forEach(r=>r.parentNode.appendChild(r));}
+   sec.querySelectorAll('a.pl').forEach(a=>{const m=(a.getAttribute('href')||'').match(/p(\d+)$/);
+    if(m&&!mine.has(m[1])){const sp=document.createElement('span');sp.className='plock';sp.textContent='🔒 '+a.textContent;a.replaceWith(sp);}});}
+  sec.querySelectorAll('script').forEach(o=>{const n=document.createElement('script');n.textContent=o.textContent;o.replaceWith(n)});
+  if(ks.owner&&d.parts.owner){const v=document.getElementById('visitors');if(v){v.innerHTML=await dec(ks.owner,d.parts.owner);
+   v.querySelectorAll('script').forEach(o=>{const n=document.createElement('script');n.textContent=o.textContent;o.replaceWith(n)});
+   const nv=document.getElementById('navVisitors');if(nv)nv.style.display='';if(location.hash.slice(1)==='visitors')show2('visitors');}}}
+ window.mhrTeamShow=show;   // also used by the whole-site sign-in (sitelock.py)
+ const box=document.getElementById('teamlock');if(!box)return;
+ const d=JSON.parse(document.getElementById('teamdata').textContent);
+ function show2(t){if(typeof window.showTab==='function')window.showTab(t);}
+ async function unlock(pw){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+  for(const l of d.locks){const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b(l.salt),iterations:l.iter,hash:'SHA-256'},
+     base,{name:'AES-GCM',length:256},false,['decrypt']);
+   try{return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b(l.iv)},k,b(l.ct))))}catch(e){}}
+  return null}
+ (async()=>{try{const ks=JSON.parse(localStorage.getItem('teamkeys')||'null');if(ks)await show(ks,d)}catch(e){try{localStorage.removeItem('teamkeys')}catch(_){}}})();
+ document.getElementById('tlform').onsubmit=async e=>{e.preventDefault();const pw=document.getElementById('tlpw').value;
+  const rem=document.getElementById('tlremember').checked, err=document.getElementById('tlerr');err.textContent='Unlocking…';
+  try{const ks=await unlock(pw.trim());if(!ks){err.textContent='Wrong password';return}
+   if(rem){try{localStorage.setItem('teamkeys',JSON.stringify(ks))}catch(e){}}await show(ks,d)}
+  catch(x){err.textContent='Could not unlock on this browser. Close the app, reopen it and try again.'}};
+})();
+
+/* owner, Dec 3 2026: every Opponents column sortable; default = highest +/- first (the build already orders it that way) */
+window.mhrOppSort=function(scope){(scope||document).querySelectorAll(scope?'table':'#opponents table').forEach(function(t){
+ var heads=t.rows[0].cells, body=t.tBodies[0];
+ function dateVal(x){var m=x.match(/(\d{1,2})\/(\d{1,2})/); if(!m) return Infinity;
+  var mo=+m[1]; return (mo<8?1:0)*400+mo*32+(+m[2]);}
+ function val(r,i){var x=(r.cells[i]&&r.cells[i].innerText||'').trim();
+  if(i===0) return x.toLowerCase(); if(i===heads.length-1) return dateVal(x);
+  if(i===2){var g=x.match(/([WLT])\s*(\d+)\D+(\d+)/); return g?(g[1]==='L'?-1:1)*Math.abs(g[2]-g[3]):-Infinity;}
+  var n=parseFloat(x.replace(/[−–]/g,'-').replace(/^#/,'').replace(/[^0-9.\-+].*$/,'')); return isNaN(n)?-Infinity:n;}
+ function mark(h,dir){[].forEach.call(heads,function(x){x.dataset.dir='';x.textContent=x.textContent.replace(/ [▲▼]$/,'');});
+  h.dataset.dir=dir; h.textContent+=dir==='desc'?' ▼':' ▲';}
+ [].forEach.call(heads,function(h,i){h.style.cursor='pointer';h.onclick=function(){
+  var first=(i<=1||i===heads.length-1)?'asc':'desc', dir=h.dataset.dir?(h.dataset.dir==='desc'?'asc':'desc'):first; mark(h,dir);
+  var rows=[].slice.call(t.rows,1);
+  rows.sort(function(a,b){var x=val(a,i),y=val(b,i),c=x<y?-1:x>y?1:0; return dir==='asc'?c:-c;});
+  rows.forEach(function(r){r.parentNode.appendChild(r)});};});
+ if(heads[3]) mark(heads[3],'desc');});};window.mhrOppSort();   // scope = the picked team's Opponents box (browser_html FOLLOW)
+
+window.mhrPend=function(){var el=document.getElementById('pendData');if(!el)return;var P;try{P=JSON.parse(el.textContent)}catch(e){return}
+ document.querySelectorAll('#rankings table tr').forEach(function(tr){var c=tr.cells[2];if(!c||tr.cells[0].tagName==='TH')return;
+  var g=P[c.innerText.trim()];if(!g)return;
+  c.insertAdjacentHTML('afterbegin','<span class="pdot">●</span>');c.classList.add('ptap');
+  c.onclick=function(){var nx=tr.nextElementSibling,open=nx&&nx.classList.contains('prow');
+   document.querySelectorAll('#rankings tr.prow').forEach(function(r){r.remove()});
+   document.querySelectorAll('#rankings td.ptap.on').forEach(function(x){x.classList.remove('on')});
+   if(open)return;
+   var rows=g.map(function(x){var cls=x[2]==='W'?'rW':x[2]==='L'?'rL':'rT';
+    return '<tr><td>'+x[0]+(x[5]?' <span class="gsrc" title="'+(x[5]==='GS'?'Final from GameSheet':'Final from the '+x[5]+' tournament\'s score site')+'; MHR hasn\'t posted it yet" style="font-size:.75em;opacity:.7">'+x[5]+'</span>':'')+'</td><td>'+x[1].replace(/</g,'&lt;')+'</td><td class="'+cls+'">'+x[2]+'</td><td class="'+cls+'">'+x[3]+'</td><td class="'+(x[4]&&x[4][0]==='+'?'rW':x[4]&&x[4][0]==='-'?'rL':'')+'">'+(x[4]||'—')+'</td></tr>'}).join('');
+   var r=document.createElement('tr');r.className='prow';
+   r.innerHTML='<td colspan="'+tr.cells.length+'"><div class="pbox"><b>Played, not yet counted by MHR</b>'+
+    '<table class="ptab"><tr><th>Date</th><th>Opponent</th><th></th><th>Score</th><th>+/-</th></tr>'+rows+'</table>'+
+    (g.some(function(x){return x[5]})?'<div style="font-size:.8em;opacity:.75;margin-top:4px">'+g.filter(function(x){return x[5]}).map(function(x){return x[5]}).filter(function(v,i,a){return a.indexOf(v)===i}).map(function(v){return v==='GS'?'GS = final from GameSheet':v==='GL'?'GL = final from our Game Log':v==='T1'?'T1 = final from the Tier 1 Hockey Federation site':v+' = final from the '+v+' tournament\'s score site'}).join('; ')+', not on MHR yet</div>':'')+'</div></td>';
+   tr.after(r);c.classList.add('on');};});};window.mhrPend();
+
+document.addEventListener('toggle',function(e){var d=e.target;if(!d||d.tagName!=='DETAILS'||!d.open||!d.parentElement)return;
+ Array.prototype.forEach.call(d.parentElement.children,function(x){if(x!==d&&x.tagName==='DETAILS'&&x.open)x.open=false});},true);
+
+(function(){var h=location.hostname;if(!h||h==='localhost'||h==='127.0.0.1')return;
+ var U='https://nj-avalanche-11u-213c49fa.netlify.app/.netlify/functions/visit';
+ var sid=Math.random().toString(36).slice(2)+Date.now().toString(36), start=null, cur=null, cst=0;
+ function tabNow(){return (location.hash||'#home').slice(1).split('/')[0];}
+ function send(o){o.sid=sid;if(o.tab===undefined)o.tab=tabNow();var b=JSON.stringify(o);
+  try{if(navigator.sendBeacon&&navigator.sendBeacon(U,new Blob([b],{type:'text/plain'})))return;}catch(e){}
+  try{fetch(U,{method:'POST',body:b,keepalive:true,mode:'no-cors'});}catch(e){}}
+ // signed-in users (whole-site sign-in only): seconds on each tab, plus sign-ins and failed sign-ins
+ function seg(){if(window.MHR_SITE&&window.MHR_UID&&cur&&cst){var s=Math.round((Date.now()-cst)/1000);if(s>0)send({ev:'tab',tab:cur,dur:s});}cur=null;cst=0;}
+ function begin(){if(window.MHR_SITE&&window.MHR_UID&&!document.hidden){cur=tabNow();cst=Date.now();}}
+ window.addEventListener('subview',function(){seg();begin();});
+ window.mhrTrack=function(ev,who){if(!window.MHR_SITE)return;if(ev==='fail'){send({ev:'fail',tab:String(who||'').slice(0,20)});return;}
+  seg();send({ev:ev,tab:'u:'+(window.MHR_UID||'')});begin();};
+ function on(){if(start===null){start=Date.now();send({ev:'open'});begin();}}
+ function off(){if(start!==null){seg();send({ev:'close',dur:Math.round((Date.now()-start)/1000)});start=null;}}
+ document.addEventListener('visibilitychange',function(){document.hidden?off():on();});
+ window.addEventListener('pagehide',off); if(!document.hidden)on();})();
+
+(function(){
+var G=[["home", "🏒", "Home", [["home", "Home"]]], ["ranks", "📊", "Rankings", [["mhrb", "All MHR"], ["rankings", "Our 11U"], ["opponents", "Opponents"], ["standings", "League"]]], ["games", "📅", "Games", [["next5", "Next 5"], ["upcoming", "Upcoming"], ["scores", "Scores"], ["significant", "Big Games"]]], ["team", "📈", "Team", [["team", "Avalanche"], ["allteams", "Kolton · all teams"]]], ["visitors", "👁️", "Visitors", [["visitors", "Visitors"]]]], last={};
+var nav=document.querySelector('nav'); if(!nav)return;
+var sub=document.getElementById('subnav');
+function has(id){if(window.MHR_TABS)return MHR_TABS.indexOf(id)>=0;var s=document.getElementById(id);return !!(s&&s.innerHTML.trim());}
+function cur(){return (location.hash||'#home').slice(1).split('/')[0];}
+function build(){nav.innerHTML=G.map(function(g){return '<a href="#'+g[3][0][0]+'" data-g="'+g[0]+'" data-t="'+g[3][0][0]+'"><span>'+g[1]+'</span>'+g[2]+'</a>';}).join('');
+ nav.querySelectorAll('a').forEach(function(a){a.onclick=function(e){e.preventDefault();window.showTab(a.dataset.t);};});}
+function regroup(){
+ if(!nav.querySelector('a[data-g]'))build();
+ nav.querySelectorAll('a:not([data-g])').forEach(function(a){a.style.display='none';});
+ var k=cur(), gi=-1;
+ G.forEach(function(g,i){var av=g[3].filter(function(m){return has(m[0]);}), a=nav.querySelector('a[data-g="'+g[0]+'"]');
+  if(g[3].some(function(m){return m[0]===k;}))gi=i;
+  a.style.display=av.length?'':'none';
+  var pick=av.some(function(m){return m[0]===k;})?k:(last[g[0]]&&has(last[g[0]])?last[g[0]]:(av[0]||[])[0]);
+  if(pick){a.dataset.t=pick;a.href='#'+pick;}
+  a.classList.toggle('on',g[3].some(function(m){return m[0]===k;}));});
+ if(gi<0){sub.innerHTML='';sub.dataset.key='';return;}
+ last[G[gi][0]]=k;
+ var av=G[gi][3].filter(function(m){return has(m[0]);});
+ if(av.length<2){sub.innerHTML='';sub.dataset.key='';if(k==='team')teamCard();return;}
+ function lab(m){return window.mhrTabLabel?window.mhrTabLabel(m[0],m[1]):m[1];}   // owner Dec 3: "Our 11U" follows the picked team's age
+ var key=av.map(function(m){return m[0]+'='+lab(m);}).join(',');
+ if(sub.dataset.key!==key){sub.dataset.key=key;
+  sub.innerHTML='<div class="seg"><span class="pill"></span>'+av.map(function(m){return '<button type="button" data-t="'+m[0]+'">'+lab(m)+'</button>';}).join('')+'</div>';
+  sub.querySelectorAll('button').forEach(function(b){b.onclick=function(){window.showTab(b.dataset.t);};});
+  sub.querySelector('.pill').style.transition='none';}
+ sub.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.t===k);});
+ placePill();setTimeout(placePill,320);
+ if(k==='team')teamCard();}
+function placePill(){var p=sub.querySelector('.pill'),on=sub.querySelector('button.on');if(!p||!on||!on.offsetWidth)return;
+ p.style.left=on.offsetLeft+'px';p.style.width=on.offsetWidth+'px';
+ if(p.style.transition==='none'){p.offsetWidth;p.style.transition='';}}
+var MD=null;
+function mhr(){if(MD)return MD;var el=document.getElementById('mhrb-data');if(!el)return null;try{MD=JSON.parse(el.textContent);}catch(e){return null;}return MD;}
+function teamCard(){
+ var sec=document.getElementById('team');if(!sec||!sec.innerHTML.trim()||document.getElementById('teammhr'))return;
+ var d=mhr();if(!d||!d.years['2015'])return;var t=d.years['2015'].teams.filter(function(x){return x.id===d.our;})[0];if(!t)return;
+ var a=document.createElement('a');a.id='teammhr';a.href='#mhrb/2015/t/'+t.id;
+ a.innerHTML='<div><div class="l">MHR rank</div><div class="b">#'+t.rank+'</div>'+(t.pk?'<div class="to">→ #'+t.pk+' next</div>':'')+'</div>'+
+  '<div><div class="l">Rating</div><div class="b">'+(+t.rt).toFixed(2)+'</div>'+(t.pr!=null?'<div class="to">→ '+(+t.pr).toFixed(2)+'</div>':'')+'</div>'+
+  '<div><div class="l">Record</div><div class="b" style="font-size:18px">'+t.rec+'</div></div><div class="go">MHR ›</div>';
+ sec.insertBefore(a,sec.firstChild);}
+window.addEventListener('subview',regroup);
+window.addEventListener('mhrmy',function(){setTimeout(regroup,0);});
+window.addEventListener('resize',regroup);
+window.mhrOpenOurTeam=function(){if(window.MHR_TABS&&MHR_TABS.indexOf('team')>=0){window.showTab('team');return true;}return false;};   // owner Dec 2: no Team tab = the plain MHR team page, like any other team
+setTimeout(regroup,0);
+})();
+
+(function(){const src=document.getElementById('sitedata-src');if(!src)return;window.MHR_SITE=1;
+ let d=null; const S=JSON.parse(src.textContent), b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)), te=new TextEncoder();
+ // Dec 4: the encrypted data is fetched from sitedata.json (S.src) with a hockey-stick progress bar; S.bytes = its
+ // uncompressed size, so the percentage is real even when the server gzips it. Every reader awaits ready.
+ const L=id=>document.getElementById(id), ld=L('mhrload'); let pct=0, waiting=false, busy=false, failed=false, okLoad, ready=new Promise(r=>okLoad=r);
+ function show(p,txt){pct=p;if(!ld)return;ld.style.display='';ld.classList.remove('ind');L('mhrerr').style.display='none';L('mhrretry').style.display='none';
+  L('mhrfill').setAttribute('stroke-dashoffset',String((326.73*(1-p/100)).toFixed(1)));ld.setAttribute('aria-valuenow',String(p));
+  L('mhrpct').textContent=txt||('Loading '+p+'%');if(waiting)L('slerr').textContent='Signing in… loading '+p+'%';}
+ function ind(){if(!ld)return;ld.classList.add('ind');L('mhrpct').textContent='Loading…';}
+ function opening(){show(99,'Opening…');L('mhrmsg').textContent='Almost there…';if(ld)ld.classList.remove('ind');
+  if(waiting)L('slerr').textContent='Signing in…';}
+ function hideLoad(){if(ld)ld.style.display='none';}
+ const tick=()=>new Promise(r=>{let k=0;const f=()=>{if(!k++)setTimeout(r,0)};requestAnimationFrame(f);setTimeout(f,80);});  // paint "Opening…" first
+ async function fetchData(){show(0);L('mhrmsg').textContent='Getting the latest rankings…';
+  const r=await fetch(S.src);if(!r.ok)throw new Error('HTTP '+r.status);let txt;
+  if(r.body&&r.body.getReader&&window.TextDecoder){const rd=r.body.getReader(), ch=[];let got=0;
+   for(;;){const x=await rd.read();if(x.done)break;ch.push(x.value);got+=x.value.length;
+    const p=Math.min(99,Math.floor(got*100/(S.bytes||1)));if(p!==pct)show(p);}
+   const all=new Uint8Array(got);let o=0;for(const c of ch){all.set(c,o);o+=c.length;}txt=new TextDecoder().decode(all);}
+  else{ind();txt=await r.text();}
+  opening();await tick();return JSON.parse(txt);}
+ async function load(){if(d||busy)return;busy=true;failed=false;try{d=await fetchData();window.MHR_SD=d;okLoad(d);}
+  catch(e){failed=true;if(!ld)return;ld.style.display='';ld.classList.remove('ind');L('mhrpct').textContent='Not loaded';L('mhrmsg').textContent='';
+   L('mhrerr').style.display='';L('mhrretry').style.display='';
+   if(waiting)L('slerr').textContent='Couldn’t load. Check your connection and tap Retry above.';}
+  finally{busy=false;}}
+ if(ld){L('mhrretry').onclick=()=>load();ld.onclick=e=>{if(L('mhrretry').style.display!=='none'&&e.target.id!=='mhrretry')load();};}
+ let resuming=false;
+ load();
+ ready.then(()=>{if(!resuming)hideLoad();});
+ const dec=async(raw,p)=>new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b(p.iv)},
+   await crypto.subtle.importKey('raw',b(raw),'AES-GCM',false,['decrypt']),b(p.ct)));
+ const run=sec=>sec.querySelectorAll('script').forEach(o=>{if(o.type&&o.type!=='text/javascript'&&o.type!=='module')return;
+   const n=document.createElement('script');n.textContent=o.textContent;o.replaceWith(n)});
+ const tag=async u=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',te.encode('mhr-user:'+u.trim().toLowerCase())))]
+   .map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,16);
+ const box=document.getElementById('sitelock'), nav=document.querySelector('nav'), out=document.getElementById('slout');
+ async function open(ks,how){
+  const tabs=[], html={};
+  for(const k of Object.keys(d.parts)){if(!k.startsWith('t_')||!ks[k])continue;html[k.slice(2)]=await dec(ks[k],d.parts[k]);}
+  for(const id of Object.keys(html)){const sec=document.getElementById(id);if(!sec)continue;sec.innerHTML=html[id];run(sec);tabs.push(id);}
+  document.querySelectorAll('nav a').forEach(a=>{if(a.id!=='navVisitors')a.style.display=(tabs.includes(a.dataset.t)||(a.dataset.t==='team'&&(ks.all||ks.base)))?'':'none'});
+  if(ks.all||ks.base){await window.mhrTeamShow(ks,d);tabs.push('team');}
+  if(ks.owner)tabs.push('visitors');
+  if(ks.allteams&&d.parts.allteams){let sec=document.getElementById('allteams');        // All teams: owner + allTeams users
+   if(!sec){sec=document.createElement('section');sec.id='allteams';const v=document.getElementById('visitors');
+    v?v.parentNode.insertBefore(sec,v):document.querySelector('main').appendChild(sec);}
+   sec.innerHTML=await dec(ks.allteams,d.parts.allteams);run(sec);
+   if(!document.getElementById('navAllTeams')){const a=document.createElement('a');a.href='#allteams';a.dataset.t='allteams';a.id='navAllTeams';
+    a.innerHTML='<span>🧤</span>All teams';a.onclick=e=>{e.preventDefault();window.showTab('allteams');};
+    const nv=document.getElementById('navVisitors');nv?nav.insertBefore(a,nv):nav.appendChild(a);}
+   tabs.push('allteams');}
+  if(!tabs.length)throw new Error('nothing to show');
+  window.MHR_TABS=tabs;window.MHR_UID=ks._uid||'';window.MHR_N5K=ks.t_next5||'';signedIn=true;touch(1);
+  box.style.display='none';nav.style.display='';out.style.display='';
+  {const h1=document.querySelector('header h1');if(h1&&out.parentNode!==h1){h1.style.display='flex';h1.style.alignItems='center';
+   h1.style.justifyContent='space-between';h1.appendChild(out);}}
+  if(window.mhrPend)window.mhrPend();
+  const want=(location.hash||'#home').slice(1);
+  window.showTab(tabs.includes(want.split('/')[0])?want:(tabs.includes('home')?'home':tabs[0]));
+  if(window.mhrTrack)window.mhrTrack(how);}
+ async function unlock(user,pw){const t=await tag(user), mine=d.locks.filter(l=>l.u===t);if(!mine.length)return null;
+  const base=await crypto.subtle.importKey('raw',te.encode(pw),'PBKDF2',false,['deriveKey']);
+  for(const l of mine){const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b(l.salt),iterations:l.iter,hash:'SHA-256'},
+     base,{name:'AES-GCM',length:256},false,['decrypt']);
+   try{return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b(l.iv)},k,b(l.ct))))}catch(e){}}
+  return null}
+ function reset(){document.querySelectorAll('main section').forEach(s=>{s.innerHTML=''});
+  nav.style.display='none';out.style.display='none';box.style.display='';}
+ out.onclick=()=>{try{localStorage.removeItem('sitekeys');localStorage.removeItem('mhr-last')}catch(e){}location.replace(location.pathname);};
+ // owner, Dec 4: "Force a log off after 15 minutes of no use." Any tap, key or scroll counts as use; checked every 30 s,
+ // when the app comes back to the screen, and when it reopens with "keep me signed in".
+ const IDLE=15*60*1000; let signedIn=false, last=0;
+ function touch(force){if(!signedIn)return;const n=Date.now();if(force||n-last>15000){last=n;try{localStorage.setItem('mhr-last',String(n))}catch(e){}}}
+ function stale(){let l=last;try{l=Math.max(l,+(localStorage.getItem('mhr-last')||0))}catch(e){}return l>0&&Date.now()-l>IDLE;}
+ function idleOut(){if(!signedIn||!stale())return;signedIn=false;
+  try{localStorage.removeItem('sitekeys');localStorage.removeItem('mhr-last');sessionStorage.setItem('mhr-idle','1')}catch(e){}
+  location.replace(location.pathname);}
+ ['pointerdown','touchstart','keydown','scroll','wheel'].forEach(ev=>addEventListener(ev,()=>touch(),{passive:true,capture:true}));
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')idleOut();});
+ addEventListener('pageshow',()=>idleOut());setInterval(idleOut,30000);
+ try{if(sessionStorage.getItem('mhr-idle')){sessionStorage.removeItem('mhr-idle');document.getElementById('slerr').textContent='Signed out after 15 minutes of no use. Please sign in again.';}}catch(e){}
+ (async()=>{let ks=null;try{ks=JSON.parse(localStorage.getItem('sitekeys')||'null')}catch(e){}
+  if(!ks)return;
+  if(stale()){try{localStorage.removeItem('sitekeys');localStorage.removeItem('mhr-last')}catch(e){}
+   document.getElementById('slerr').textContent='Signed out after 15 minutes of no use. Please sign in again.';return;}
+  resuming=true;box.style.display='none';await ready;
+  try{await open(ks,'resume')}catch(e){try{localStorage.removeItem('sitekeys')}catch(_){}reset();}resuming=false;hideLoad();})();
+ document.getElementById('slform').onsubmit=async e=>{e.preventDefault();
+  const user=document.getElementById('sluser').value.trim(), pw=document.getElementById('slpw').value.trim(),
+        rem=document.getElementById('slremember').checked, err=document.getElementById('slerr');
+  if(!user||!pw){err.textContent='Enter your username and password.';return}
+  err.textContent='Signing in…';
+  if(!d){waiting=true;err.textContent=failed?'Couldn\u2019t load. Check your connection and tap Retry above.':'Signing in… loading '+pct+'%';await ready;waiting=false;err.textContent='Signing in…';}
+  try{const ks=await unlock(user,pw);
+   if(!ks){err.textContent='Wrong username or password';if(window.mhrTrack)window.mhrTrack('fail',user);return}
+   if(rem){try{localStorage.setItem('sitekeys',JSON.stringify(ks))}catch(x){}}
+   err.textContent='';document.getElementById('slpw').value='';await open(ks,'login');}
+  catch(x){reset();err.textContent='Could not sign in on this browser. Close the app, reopen it and try again.'}};
+})();
+</script></body></html>
